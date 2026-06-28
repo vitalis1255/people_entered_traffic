@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Javascript first practice</title>
+    <link rel="stylesheet" href="index.css">
+  </head>
+  <body>
+    <div style="
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      line-height: 35px;
+      ">
+      <div style="font-size: large; font-family: Arial, Helvetica, sans-serif;font-weight: bold;">
+        People Entered:
+      </div>
+      <div class="js-increment" style="font-size: larger;font-weight: bolder;">
+        0
+      </div>
+     <div>
+       <button class="js-button" style="
+        border: 0;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        padding-left: 50px;
+        padding-right: 50px;
+        background-color: rgb(236, 43, 43);
+        color: white;cursor: pointer;
+        margin-bottom: 15px;
+
+        ">
+         INCREMENT
+       </button>
+     </div>
+     <div>
+      <button class="js-save" style="
+       border: 0;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        padding-left: 75px;
+        padding-right: 75px;
+        background-color: green;
+        cursor: pointer;
+        color: white;
+        ">
+        SAVE
+      </button>
+     </div>
+    </div>
+    <script>
+      let increment = 0;
+      function myIncrement(){
+        document.querySelector('.js-increment').innerHTML = increment+=1;
+        localStorage.setItem('increment',JSON.stringify(increment));
+      }
+      document.querySelector('.js-button').addEventListener('click', ()=>{
+        myIncrement();
+      })
+      
+
+      document.querySelector('.js-save').addEventListener('click',()=>{
+        document.querySelector('.js-increment').innerHTML = JSON.parse(localStorage.getItem('increment'));
+      });
+
+    </script>
+  </body>
+</html>
